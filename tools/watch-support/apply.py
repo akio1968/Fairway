@@ -129,6 +129,23 @@ def apply(store, sign):
     replace(store, path, '        let operationProgress = progress.progress(for: operation)',
             '        let operationProgress = progress.progress(for: requestedOperation)')
 
+    # Since 2026-12-25 Apple rejects GrandSlam sign-in requests that do not
+    # identify the app, returning -20970 before checking the password.
+    # Identify as SideStore, matching SideSign PR #15 and isideload's fix.
+    path = 'Sources/DeveloperPortal/Authentication.swift'
+    replace(sign, path,
+            '            "User-Agent": h.grandSlam.userAgent,\n            "Connection": "close"\n        ]',
+            '            "User-Agent": h.grandSlam.userAgent,\n'
+            '            "Connection": "close",\n'
+            '            "X-Apple-Client-App-Name": "SideStore",\n'
+            '            "X-Apple-I-Client-Bundle-Id": "com.SideStore.SideStore"\n'
+            '        ]')
+    replace(sign, path,
+            '            "bootstrap": true,\n            "icscrec": true,',
+            '            "bootstrap": true,\n'
+            '            "capp": "SideStore",\n'
+            '            "icscrec": true,')
+
 
 if __name__ == '__main__':
     apply(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
