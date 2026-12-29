@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-29",
   "path_base": "repository-root",
   "entry_point": "docs/watch-sideloading/README.md",
   "current_strategy": {
@@ -21,7 +21,7 @@
   },
   "user_reported_evidence": {
     "source": "conversation with device owner",
-    "date": "2026-12-13",
+    "date": "2026-12-29",
     "loader_install_and_watch_launch": true,
     "modified_sidestore_install": true,
     "manual_refresh_and_subsequent_watch_launch": true,
@@ -31,7 +31,8 @@
     "comprehensive_score_sync_and_battery_verified": false,
     "confirmed_app_version": "0.5.3",
     "watch_binary_replaced_by_sidestore_verified": true,
-    "qualification": "User confirmed direct SideStore installation on iPhone and Watch, then successful Fairway Refresh and Watch operation after the App Group fix. Automatic execution and post-expiry operation are separate checks. On 2026-12-13 the expired SideStore was reinstalled via the Windows loader, Fairway 0.4.0 was installed on iPhone and Watch, and 0.5.3 was over-installed and verified on both devices. Routine Fairway Refresh is still unverified."
+    "qualification": "User confirmed direct SideStore installation on iPhone and Watch, then successful Fairway Refresh and Watch operation after the App Group fix. Automatic execution and post-expiry operation are separate checks. On 2026-12-13 the expired SideStore was reinstalled via the Windows loader, Fairway 0.4.0 was installed on iPhone and Watch, and 0.5.3 was over-installed and verified on both devices. On 2026-12-29, after the sign-in fix below, in-app sign-in succeeded and Refresh All renewed SideStore and Fairway to 7 days; routine Fairway Refresh is verified.",
+    "routine_refresh_verified": true
   },
   "limitations": [
     "Fresh Watch install and manual Refresh followed by Watch operation are user-confirmed with the final repaired build. New apps, automatic execution, and post-expiry operation need their own checks.",
@@ -227,5 +228,19 @@
     "automatic_refresh_execution_verified": false,
     "old_profile_expiry_survival_verified": false,
     "evidence": "Device-owner report in this conversation; no external device telemetry."
+  },
+  "recovery_2026_12_29": {
+    "record": "docs/watch-sideloading/RECOVERY_20261229.md",
+    "incident": "SideStore Apple ID session expired 2026-12-26; re-sign-in blocked by GrandSlam app-identification rejection (-20970) and anisette identity rejection (-29004).",
+    "fix": "apply.py now adds X-Apple-Client-App-Name / X-Apple-I-Client-Bundle-Id headers and cpd capp to SideSign authentication requests (fork main 74e5dd3).",
+    "build": "GitHub Actions arm64 runners unavailable twice; workflow runs-on changed to macos-26-intel, build succeeded in 52m.",
+    "sign_in": "Pinned anisette server provisioning failed (NSURLErrorDomain -1011); Auto Rotation ON failed over to another server, then -29004; serial override C02000000000 + Reset adi.pb made sign-in succeed.",
+    "result": "Refresh All renewed SideStore and Fairway to 7 days, 7 App IDs remaining, registration intact.",
+    "anisette_state": {
+      "on_device": false,
+      "auto_rotation": true,
+      "serial_override": "C02000000000"
+    },
+    "routine_refresh_verified": true
   }
 }
